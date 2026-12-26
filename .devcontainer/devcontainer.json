@@ -1,0 +1,14 @@
+{
+  "name": "PyBrowser",
+  "build": {
+    "dockerfile": "../Dockerfile"
+  },
+  "forwardPorts": [7860],
+  "portsAttributes": {
+    "7860": {
+      "label": "PyBrowser",
+      "onAutoForward": "openBrowser"
+    }
+  },
+  "postCreateCommand": "pip install -r requirements.txt && playwright install --with-deps chromium"
+}
